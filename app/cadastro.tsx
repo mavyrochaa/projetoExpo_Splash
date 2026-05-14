@@ -1,66 +1,76 @@
-import { StatusBar } from 'expo-status-bar';
-import { View, Text, TextInput, Image, TouchableOpacity } from 'react-native';
-import { useRouter } from 'expo-router';
-import styles from './css/style';
+import { StatusBar } from "expo-status-bar";
+import { View, Text, TouchableOpacity } from "react-native";
+import { useRouter } from "expo-router";
 
-export default function Cadastro() {
+import styles from "./css/style";
+
+import HeaderImage from "./componentes/HeaderImage";
+import FormField from "./componentes/FormField";
+import ButtonArea from "./componentes/ButtonArea";
+
+export default function Cadastro(){
+
   const router = useRouter();
 
-  return (
+  return(
     <View style={styles.container}>
 
-      {/* BOTÃO VOLTAR */}
       <TouchableOpacity onPress={() => router.back()}>
-        <Text style={{ marginBottom: 20 }}>← Voltar</Text>
+        <Text style={styles.voltar}>
+          ← Voltar
+        </Text>
       </TouchableOpacity>
 
-      {/* LOGO */}
-      <Image
-        source={require('../assets/sesisenai.png')}
-        style={styles.logo}
-      />
+      <HeaderImage />
 
-      {/* CAMPOS */}
-      <Text style={styles.label}>NOME:</Text>
-      <TextInput
+      <Text style={styles.label}>
+        NOME:
+      </Text>
+
+      <FormField
         placeholder="Digite seu nome"
-        style={styles.input}
       />
 
-      <Text style={styles.label}>CPF:</Text>
-      <TextInput
+      <Text style={styles.label}>
+        CPF:
+      </Text>
+
+      <FormField
         placeholder="Digite seu CPF"
-        style={styles.input}
-        keyboardType="numeric"
       />
 
-      <Text style={styles.label}>EMAIL:</Text>
-      <TextInput
+      <Text style={styles.label}>
+        EMAIL:
+      </Text>
+
+      <FormField
         placeholder="Digite seu email"
-        style={styles.input}
-        keyboardType="email-address"
       />
 
-      <Text style={styles.label}>SENHA:</Text>
-      <TextInput
+      <Text style={styles.label}>
+        SENHA:
+      </Text>
+
+      <FormField
         placeholder="Crie uma senha"
         secureTextEntry
-        style={styles.input}
       />
 
-      <Text style={styles.label}>CONFIRMAR SENHA:</Text>
-      <TextInput
+      <Text style={styles.label}>
+        CONFIRMAR SENHA:
+      </Text>
+
+      <FormField
         placeholder="Confirme sua senha"
         secureTextEntry
-        style={styles.input}
       />
 
-      {/* BOTÃO */}
-      <TouchableOpacity style={styles.button}>
-        <Text style={styles.buttonText}>CADASTRAR</Text>
-      </TouchableOpacity>
+      <ButtonArea
+        text="CADASTRAR"
+      />
 
       <StatusBar style="auto" />
+
     </View>
-  );
+  )
 }

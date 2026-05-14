@@ -1,87 +1,65 @@
-import { StatusBar } from 'expo-status-bar';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
-import { useRouter } from 'expo-router';
+import { StatusBar } from "expo-status-bar";
 
-export default function Home() {
-  const router = useRouter();
+import {
+  View,
+  Text,
+  Image,
+  ScrollView
+} from "react-native";
 
-  return (
-    <View style={{ flex: 1, backgroundColor: "#fff", padding: 20 }}>
+import styles from "./css/style";
 
-      {/* FOTO + NOME */}
-      <View style={{ alignItems: "center", marginBottom: 20 }}>
+import CourseCard from "./componentes/CourseCard";
+import ButtonArea from "./componentes/ButtonArea";
+
+export default function Home(){
+
+  return(
+    <ScrollView
+      contentContainerStyle={styles.homeContainer}
+    >
+
+      <View style={styles.profileArea}>
+
         <Image
-          source={require('../assets/usuario.png')}
-          style={{
-            width: 80,
-            height: 80,
-            borderRadius: 40,
-            marginBottom: 10
-          }}
+          source={require("../assets/usuario.png")}
+          style={styles.profileImage}
         />
 
-        <Text style={{ fontSize: 18, fontWeight: "bold" }}>
+        <Text style={styles.profileName}>
           Usuário Teste
         </Text>
-      </View>
-
-      {/* CARD */}
-      <View style={{
-        backgroundColor: "#f5f5f5",
-        borderRadius: 10,
-        padding: 15,
-        marginBottom: 20,
-        elevation: 2
-      }}>
-
-        {/* NOME */}
-        <View>
-          <Text style={{ fontSize: 12, color: "#777" }}>Nome</Text>
-          <Text style={{ fontSize: 16 }}>Usuário Teste</Text>
-        </View>
-
-        <View style={{ height: 1, backgroundColor: "#ddd", marginVertical: 10 }} />
-
-        {/* CPF */}
-        <View>
-          <Text style={{ fontSize: 12, color: "#777" }}>CPF</Text>
-          <Text style={{ fontSize: 16 }}>000.000.000-00</Text>
-        </View>
-
-        <View style={{ height: 1, backgroundColor: "#ddd", marginVertical: 10 }} />
-
-        {/* EMAIL */}
-        <View>
-          <Text style={{ fontSize: 12, color: "#777" }}>Email</Text>
-          <Text style={{ fontSize: 16 }}>usuario@email.com</Text>
-        </View>
-
-        <View style={{ height: 1, backgroundColor: "#ddd", marginVertical: 10 }} />
-
-        {/* SENHA */}
-        <View>
-          <Text style={{ fontSize: 12, color: "#777" }}>Senha</Text>
-          <Text style={{ fontSize: 16 }}>********</Text>
-        </View>
 
       </View>
 
-      {/* BOTÃO SAIR */}
-      <TouchableOpacity
-        onPress={() => router.replace("/login")}
-        style={{
-          backgroundColor: "#3f51b5",
-          padding: 15,
-          borderRadius: 10,
-          alignItems: "center"
-        }}
-      >
-        <Text style={{ color: "#fff", fontWeight: "bold" }}>
-          SAIR
-        </Text>
-      </TouchableOpacity>
+      <CourseCard
+        title="Desenvolvimento de Sistemas"
+        describe="Curso técnico focado em programação e desenvolvimento web."
+        likes={12}
+        image={require("../assets/cursoreactnative.png")}
+      />
+
+      <CourseCard
+        title="Internet das Coisas"
+        describe="Aprenda automação, sensores e dispositivos inteligentes."
+        likes={8}
+        image={require("../assets/iot.png")}
+      />
+
+      <CourseCard
+      title="Power BI"
+      describe="Criação de dashboards e análise de dados."
+      likes={15}
+      image={require("../assets/powerbi.png")}
+      />
+
+      <ButtonArea
+        text="SAIR"
+        href="/login"
+      />
 
       <StatusBar style="dark" />
-    </View>
-  );
+
+    </ScrollView>
+  )
 }

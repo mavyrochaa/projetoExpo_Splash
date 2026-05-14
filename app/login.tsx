@@ -1,52 +1,57 @@
-import { StatusBar } from 'expo-status-bar';
-import { Text, TextInput, Image, View, TouchableOpacity } from 'react-native';
-import { useRouter } from 'expo-router';
-import styles from './css/style';
+import { StatusBar } from "expo-status-bar";
+import { View, Text } from "react-native";
 
-export default function Login() {
-  const router = useRouter();
+import styles from "./css/style";
 
-  return (
+import HeaderImage from "./componentes/HeaderImage";
+import FormField from "./componentes/FormField";
+import BottomLinks from "./componentes/BottomLinks";
+import ButtonArea from "./componentes/ButtonArea";
+
+export default function Login(){
+
+  return(
     <View style={styles.container}>
-      
-      <Image
-        source={require('../assets/sesisenai.png')}
-        style={styles.logo}
-      />
 
-      <Text style={styles.label}>LOGIN:</Text>
-      <TextInput
+      <HeaderImage />
+
+      <Text style={styles.label}>
+        LOGIN:
+      </Text>
+
+      <FormField
         placeholder="Insira seu CPF"
-        style={styles.input}
       />
 
-      <Text style={styles.label}>SENHA:</Text>
-      <TextInput
+      <Text style={styles.label}>
+        SENHA:
+      </Text>
+
+      <FormField
         placeholder="Insira sua senha"
         secureTextEntry
-        style={styles.input}
       />
 
-      <View style={styles.linksContainer}>
-        
-        <TouchableOpacity onPress={() => router.push("/cadastro")}>
-          <Text style={styles.link}>cadastrar</Text>
-        </TouchableOpacity>
+      <BottomLinks
+        links={[
+          {
+            text: "cadastrar",
+            href: "/cadastro"
+          },
+          {
+            text: "esqueci a senha",
+            href: "/esqueci-senha"
+          }
+        ]}
+      />
 
-        <TouchableOpacity onPress={() => router.push("/esqueci-senha")}>
-          <Text style={styles.link}>esqueci a senha</Text>
-        </TouchableOpacity>
-      </View>
-
-      
-      <TouchableOpacity 
-        style={styles.button}
-        onPress={() => router.push("/home")}
->
-        <Text style={styles.buttonText}>ENTRAR</Text>
-      </TouchableOpacity>
+      <ButtonArea
+        text="ENTRAR"
+        href="/home"
+      />
 
       <StatusBar style="auto" />
+
     </View>
-  );
+  )
 }
